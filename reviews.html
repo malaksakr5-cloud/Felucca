@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- F8 Reviews & Ratings — Owner: Ahmed Attia — 19002221 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews — Felucca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><img src="img/logo.svg" alt="">FELUCCA</a>
+      <button class="menu-btn" aria-label="Open menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="search.html">Rides</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="group.html">Group Ride</a></li>
+        <li><a href="my-trips.html">My Trips</a></li>
+        <li><a href="reviews.html" class="active">Reviews</a></li>
+        <li><a href="captain.html">For Captains</a></li>
+      </ul>
+      <span class="avatar-nav" title="Your account">IS</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="row">
+      <a href="#" id="back-link" class="back-link">‹ Back to boat</a>
+      <select id="boat-picker" style="width:auto"></select>
+    </div>
+    <h1 id="title">Reviews</h1>
+
+    <div class="layout-side-main">
+      <aside>
+        <div class="card">
+          <div class="row" style="justify-content:flex-start">
+            <span class="big-rating" id="avg">–</span>
+            <div><div class="stars" id="avg-stars"></div><div class="muted" id="count"></div></div>
+          </div>
+          <div id="bars" style="margin-top:12px"></div>
+        </div>
+
+        <!-- Rate your trip (US8.1) — only for a trip from the Past tab -->
+        <form class="card hidden" id="review-form" style="margin-top:16px" novalidate>
+          <h3 id="form-title">Rate your trip</h3>
+          <div class="star-row"><span>Safety</span><div class="star-input" data-cat="safety"></div></div>
+          <div class="star-row"><span>Captain</span><div class="star-input" data-cat="captain"></div></div>
+          <div class="star-row"><span>Value</span><div class="star-input" data-cat="value"></div></div>
+          <label for="comment" style="margin-top:8px">Comment</label>
+          <textarea id="comment" rows="4" placeholder="How was your sail?"></textarea>
+          <div class="error" id="review-error"></div>
+          <button class="btn btn-primary btn-block" type="submit">Submit Review</button>
+          <p class="muted">Only trips in your Past tab can be reviewed.</p>
+        </form>
+        <div class="card muted" id="review-hint" style="margin-top:16px">
+          Want to rate a boat? Open a finished trip in <a href="my-trips.html">My Trips</a> and press "Write a Review".
+        </div>
+      </aside>
+
+      <section>
+        <div class="row">
+          <h2>All reviews</h2>
+          <select id="sort" style="width:auto">
+            <option value="newest">Sort: Newest</option>
+            <option value="highest">Sort: Highest</option>
+            <option value="lowest">Sort: Lowest</option>
+          </select>
+        </div>
+        <div id="list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="owner-bar"><span>F8 Reviews &amp; Ratings · Owner: Ahmed Attia — 19002221</span><span>Felucca · BINF 301 · Team 11</span></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/reviews.js"></script>
+</body>
+</html>
