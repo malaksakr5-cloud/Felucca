@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!-- F5 Group Booking & Cost Split — Owner: Sama Hisham — 19004376 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Ride — Felucca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><img src="img/logo.svg" alt="">FELUCCA</a>
+      <button class="menu-btn" aria-label="Open menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="search.html">Rides</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="group.html" class="active">Group Ride</a></li>
+        <li><a href="my-trips.html">My Trips</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="captain.html">For Captains</a></li>
+      </ul>
+      <span class="avatar-nav" title="Your account">IS</span>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- What a friend sees when they open the invite link -->
+    <div id="join-box" class="card hidden" style="margin-bottom:20px">
+      <h2>You're invited to join <span id="join-title"></span></h2>
+      <div id="join-form-area">
+        <form id="join-form" class="row" novalidate>
+          <input type="text" id="join-name" placeholder="Your name">
+          <button class="btn btn-primary" type="submit">Join ride</button>
+        </form>
+        <div class="error" id="join-error"></div>
+      </div>
+      <div id="join-full" class="alert alert-danger hidden">This ride is full</div>
+    </div>
+
+    <div class="breadcrumb">Home › Group Ride</div>
+    <h1 id="group-title"></h1>
+    <p class="muted" id="group-info"></p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Invite friends</h3>
+        <div class="row">
+          <input type="text" id="invite-link" readonly>
+          <button class="btn btn-secondary btn-small" id="copy-btn">Copy Link</button>
+        </div>
+        <p class="muted" id="copy-msg"></p>
+      </div>
+      <div class="card">
+        <h3>Seats</h3>
+        <p id="seats-text"></p>
+        <div class="progress"><div class="progress-fill" id="seats-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="card section stats">
+      <div><span class="muted">Total</span><strong id="total"></strong></div>
+      <div><span class="muted">Each pays</span><strong id="share"></strong></div>
+      <div><span class="muted">Collected</span><strong id="collected"></strong></div>
+      <div><span class="muted">Remaining</span><strong id="remaining"></strong></div>
+    </div>
+
+    <div id="unpaid-warning" class="alert alert-danger hidden"></div>
+
+    <div class="table-wrap section">
+      <table>
+        <thead><tr><th>Member</th><th>Share</th><th>Status</th><th></th></tr></thead>
+        <tbody id="members"></tbody>
+      </table>
+    </div>
+
+    <section class="card section">
+      <h2>Create a new group ride</h2>
+      <form id="create-form" class="grid-2" novalidate>
+        <div class="field">
+          <label for="new-name">Ride name</label>
+          <input type="text" id="new-name" placeholder="e.g. CS Club Sail">
+        </div>
+        <div class="field">
+          <label for="new-boat">Boat</label>
+          <select id="new-boat"></select>
+        </div>
+        <div class="field">
+          <label for="new-date">Date</label>
+          <input type="date" id="new-date">
+        </div>
+        <div class="field">
+          <label for="new-time">Time</label>
+          <select id="new-time"></select>
+        </div>
+        <div>
+          <button class="btn btn-primary" type="submit">Create group ride</button>
+          <div class="error" id="create-error"></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="owner-bar"><span>F5 Group Booking &amp; Cost Split · Owner: Sama Hisham — 19004376</span><span>Felucca · BINF 301 · Team 11</span></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/group.js"></script>
+</body>
+</html>
