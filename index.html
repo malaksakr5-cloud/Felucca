@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- Home page — Owner: Whole team (Roqaya Aboshawaly — 19003666, team leader) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Felucca — Sail when the wind says yes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><img src="img/logo.svg" alt="">FELUCCA</a>
+      <button class="menu-btn" aria-label="Open menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="search.html">Rides</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="group.html">Group Ride</a></li>
+        <li><a href="my-trips.html">My Trips</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="captain.html">For Captains</a></li>
+      </ul>
+      <span class="avatar-nav" title="Your account">IS</span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">CAIRO · LUXOR · ASWAN</div>
+          <h1>Sail when the wind says yes.</h1>
+          <p>Book Nile felucca rides at fixed prices, with time slots picked from the live wind forecast.</p>
+        </div>
+        <div class="hero-art boat-img" role="img" aria-label="Felucca at sunset"></div>
+      </div>
+
+      <!-- This form opens the Search page (F1) with the chosen values in the address -->
+      <form class="card search-bar" action="search.html" method="get">
+        <div>
+          <label for="city">City</label>
+          <select id="city" name="city">
+            <option>Cairo</option>
+            <option selected>Luxor</option>
+            <option>Aswan</option>
+          </select>
+        </div>
+        <div>
+          <label for="date">Date</label>
+          <input type="date" id="date" name="date">
+        </div>
+        <div>
+          <label for="guests">Guests</label>
+          <input type="number" id="guests" name="guests" value="4" min="1" max="30">
+        </div>
+        <button type="submit" class="btn btn-primary">Find a Ride</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Sailing wind right now <span class="live-dot">● Live · Open-Meteo</span></h2>
+      <div class="grid-3" id="wind-strip">
+        <!-- filled by js/home.js with data from Open-Meteo -->
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Everything on Felucca</h2>
+      <div class="grid-4">
+        <a class="card tile" href="search.html"><span class="tile-icon">🔎</span><div><strong>F1 Find a Ride</strong><div class="muted">Wind-scored slots</div><span class="tile-open">Open →</span></div></a>
+        <a class="card tile" href="boat.html?id=nour-el-nil"><span class="tile-icon">⛵</span><div><strong>F2 Boats &amp; Captains</strong><div class="muted">Safety &amp; profiles</div><span class="tile-open">Open →</span></div></a>
+        <a class="card tile" href="checkout.html?boat=nour-el-nil"><span class="tile-icon">💳</span><div><strong>F3 Checkout</strong><div class="muted">Fixed prices</div><span class="tile-open">Open →</span></div></a>
+        <a class="card tile" href="packages.html"><span class="tile-icon">🌅</span><div><strong>F4 Packages</strong><div class="muted">Sunset &amp; occasions</div><span class="tile-open">Open →</span></div></a>
+        <a class="card tile" href="group.html"><span class="tile-icon">👥</span><div><strong>F5 Group Ride</strong><div class="muted">Split the cost</div><span class="tile-open">Open →</span></div></a>
+        <a class="card tile" href="my-trips.html"><span class="tile-icon">🧳</span><div><strong>F6 My Trips</strong><div class="muted">Wind warnings</div><span class="tile-open">Open →</span></div></a>
+        <a class="card tile" href="captain.html"><span class="tile-icon">🧭</span><div><strong>F7 For Captains</strong><div class="muted">Slots &amp; requests</div><span class="tile-open">Open →</span></div></a>
+        <a class="card tile" href="reviews.html"><span class="tile-icon">⭐</span><div><strong>F8 Reviews</strong><div class="muted">Rate your trip</div><span class="tile-open">Open →</span></div></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="owner-bar"><span>Home page · Owner: Whole team · Felucca, BINF 301, GIU</span><span>Felucca · BINF 301 · Team 11</span></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

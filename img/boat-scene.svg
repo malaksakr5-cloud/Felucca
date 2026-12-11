@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+  <!-- Felucca illustration drawn by the team (PD2 style) -->
+  <rect width="400" height="260" fill="#0E2A3B"/>
+  <circle cx="305" cy="78" r="38" fill="#B4521F"/>
+  <rect y="192" width="400" height="68" fill="#173F55"/>
+  <path d="M0 214 Q50 206 100 214 T200 214 T300 214 T400 214" stroke="#2D6079" stroke-width="2" fill="none"/>
+  <path d="M0 236 Q50 228 100 236 T200 236 T300 236 T400 236" stroke="#2D6079" stroke-width="2" fill="none"/>
+  <polygon points="196,40 196,176 122,176" fill="#F7F3EA"/>
+  <polygon points="206,72 206,176 252,176" fill="#E8DCC8"/>
+  <polygon points="108,182 280,182 260,200 128,200" fill="#E8DCC8"/>
+</svg>

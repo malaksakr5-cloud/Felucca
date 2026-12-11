@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- F7 Captain Dashboard — Owner: Roqaya Aboshawaly — 19003666 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Captain Dashboard — Felucca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><img src="img/logo.svg" alt="">FELUCCA</a>
+      <button class="menu-btn" aria-label="Open menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="search.html">Rides</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="group.html">Group Ride</a></li>
+        <li><a href="my-trips.html">My Trips</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="captain.html" class="active">For Captains</a></li>
+      </ul>
+      <span class="avatar-nav" title="Your account">IS</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="breadcrumb">For Captains › Dashboard</div>
+    <h1>Captain dashboard</h1>
+    <p class="muted" id="summary"></p>
+
+    <div class="layout-main-side">
+      <div class="card" style="padding:0; overflow:hidden">
+        <div class="table-wrap" style="border:none; border-radius:0">
+          <table class="calendar">
+            <thead><tr id="cal-head"></tr></thead>
+            <tbody id="cal-body"></tbody>
+          </table>
+        </div>
+        <p class="muted" style="padding:8px 16px">■ Booked · □ Free slot · Blank: not offered</p>
+      </div>
+
+      <form class="card" id="slot-form" novalidate>
+        <h3>Add slot</h3>
+        <div class="field">
+          <label for="slot-date">Date</label>
+          <select id="slot-date"></select>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="slot-start">Start</label>
+            <select id="slot-start"></select>
+          </div>
+          <div class="field">
+            <label for="slot-end">End</label>
+            <select id="slot-end"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="slot-price">Price per hour (EGP)</label>
+          <input type="text" id="slot-price" inputmode="numeric" placeholder="350">
+        </div>
+        <div class="error" id="slot-error"></div>
+        <button class="btn btn-primary btn-block" type="submit">Add Slot</button>
+        <p class="success-msg" id="slot-success"></p>
+      </form>
+    </div>
+
+    <section class="section">
+      <h2>Booking requests</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Customer</th><th>Date</th><th>Time</th><th>Guests</th><th>Total (EGP)</th><th>Action</th></tr></thead>
+          <tbody id="requests"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="owner-bar"><span>F7 Captain Dashboard · Owner: Roqaya Aboshawaly — 19003666</span><span>Felucca · BINF 301 · Team 11</span></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/captain.js"></script>
+</body>
+</html>

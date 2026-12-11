@@ -1,0 +1,361 @@
+/* ==========================================================
+   Felucca — shared stylesheet (used by every page)
+   Owner: Whole team — maintained by Roqaya Aboshawaly (19003666)
+   Follows the PD2 UI Kit: Nile Navy, Sail Cream, Sunset, Good Wind,
+   Space Grotesk headings, Inter body, 8-pt spacing.
+   ========================================================== */
+
+:root {
+  --navy: #0e2a3b;      /* Nile Navy: primary, buttons, headings */
+  --navy-2: #173f55;
+  --cream: #f7f3ea;     /* Sail Cream: page background */
+  --sunset: #b4521f;    /* Sunset: accent, links, strong wind */
+  --good: #1f7a6b;      /* Good Wind: success, selected */
+  --muted: #5b6b76;     /* secondary text */
+  --card: #ffffff;
+  --border: #e6dfd1;
+  --beige: #efe8da;     /* table headers, footer */
+  --fair-bg: #fdf0d2;  --fair: #8a5a00;
+  --poor-bg: #e9edf1;  --poor: #5b6b76;
+  --unsafe-bg: #fbe1dd; --unsafe: #b3261e;
+  --good-bg: #dff1ec;
+  --error-bg: #f9e2d6;
+  --radius-card: 16px;
+  --radius-btn: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 15px;
+  background: var(--cream);
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+h1, h2, h3, .logo, .big-rating, .price, .stats strong {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  color: var(--navy);
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+h1 { font-size: 2rem; }      /* 26–32 page title */
+h2 { font-size: 1.3rem; }    /* 18–20 section heading */
+h3 { font-size: 1.05rem; }
+a { color: var(--sunset); }
+p { margin: 0 0 8px; }
+
+.container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 48px; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.small { font-size: 0.8rem; }
+.hidden { display: none !important; }
+.breadcrumb { font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+.back-link { font-weight: 600; font-size: 0.85rem; text-decoration: none; display: inline-block; margin-bottom: 12px; }
+.back-link:hover { text-decoration: underline; }
+
+/* ---------- Navigation bar (white, as in PD2) ---------- */
+.navbar { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+.nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.logo { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; font-weight: 700; letter-spacing: 1px; text-decoration: none; margin: 0; }
+.logo img { width: 24px; height: 24px; }
+.nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; flex: 1; }
+.nav-links a {
+  display: block;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 20px 8px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.nav-links a:hover { color: var(--navy); border-bottom-color: var(--border); }
+.nav-links a.active { color: var(--navy); font-weight: 600; border-bottom-color: var(--sunset); }
+.avatar-nav {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--navy); color: #fff;
+  font-size: 0.75rem; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+}
+.menu-btn { display: none; background: none; border: 1px solid var(--border); border-radius: 10px; font-size: 1.2rem; padding: 4px 10px; cursor: pointer; color: var(--navy); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  min-height: 44px;           /* touch target from the UI Kit */
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-btn);
+  padding: 10px 20px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: var(--navy-2); box-shadow: 0 6px 16px rgba(14, 42, 59, 0.25); }
+.btn-secondary { background: #fff; color: var(--navy); border-color: var(--navy); }
+.btn-secondary:hover { background: var(--navy); color: #fff; }
+.btn-good { background: var(--good); color: #fff; }
+.btn-good:hover { background: #17604f; }
+.btn-danger { background: #fff; color: var(--unsafe); border-color: var(--unsafe); }
+.btn-danger:hover { background: var(--unsafe); color: #fff; }
+.btn-small { min-height: 34px; padding: 6px 14px; font-size: 0.85rem; border-radius: 10px; }
+.btn-block { width: 100%; }
+.btn:disabled { background: #d9d4c9; border-color: #d9d4c9; color: #7c7468; cursor: not-allowed; box-shadow: none; }
+
+/* ---------- Cards & layout ---------- */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 20px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.layout-main-side { display: grid; grid-template-columns: 1.7fr 1fr; gap: 20px; align-items: start; }
+.layout-side-main { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; align-items: start; }
+.section { margin-top: 32px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+/* ---------- Forms ---------- */
+label { display: block; font-weight: 600; font-size: 0.82rem; margin-bottom: 6px; }
+input, select, textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cfc6b4;
+  border-radius: 10px;
+  font: inherit;
+  color: var(--navy);
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--good); border-color: var(--good); }
+input:disabled { background: #f1ede4; }
+input.invalid { border-color: var(--unsafe); background: #fffafa; }
+.field { margin-bottom: 14px; }
+.error { color: var(--unsafe); font-size: 0.82rem; margin-top: 4px; min-height: 1em; }
+.success-msg { color: var(--good); font-size: 0.85rem; margin: 8px 0 0; }
+.search-bar { display: grid; grid-template-columns: 1.3fr 1.3fr 1fr 1.3fr; gap: 12px; align-items: end; }
+
+/* ---------- Badges (sailing score) & messages ---------- */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--navy);
+}
+.badge-good { background: var(--good-bg); border-color: var(--good-bg); color: var(--good); }
+.badge-fair { background: var(--fair-bg); border-color: var(--fair-bg); color: var(--fair); }
+.badge-poor { background: var(--poor-bg); border-color: var(--poor-bg); color: var(--poor); }
+.badge-unsafe { background: var(--unsafe-bg); border-color: var(--unsafe-bg); color: var(--unsafe); }
+.live-dot { font-family: "Inter", Arial, sans-serif; font-size: 0.75rem; font-weight: 600; color: var(--good); margin-left: 6px; }
+.alert { padding: 12px 16px; border-radius: 12px; background: var(--fair-bg); color: var(--fair); font-weight: 600; font-size: 0.88rem; margin: 12px 0; }
+.alert-danger { background: var(--error-bg); color: var(--sunset); }
+.alert-success { background: var(--good-bg); color: var(--good); }
+.empty { text-align: center; padding: 40px 20px; color: var(--muted); background: #fff; border: 1.5px dashed var(--border); border-radius: var(--radius-card); }
+.empty h3 { color: var(--navy); }
+
+/* ---------- Felucca illustration (used as every boat photo) ---------- */
+.boat-img {
+  background: var(--navy) url("../img/boat-scene.svg") center / cover no-repeat;
+  border-radius: 12px;
+  min-height: 120px;
+}
+.boat-img.dawn { background-image: url("../img/boat-dawn.svg"); }
+.boat-img.moon { background-image: url("../img/boat-moon.svg"); }
+
+/* ---------- Hero (home page) ---------- */
+.hero { background: var(--navy); color: #fff; padding: 48px 20px 0; }
+.hero-inner { max-width: 1080px; margin: 0 auto; }
+.hero-top { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding-bottom: 32px; }
+.eyebrow { color: #e8a57f; font-size: 0.75rem; letter-spacing: 1.5px; margin-bottom: 12px; }
+.hero h1 { color: #fff; font-size: 2.6rem; }
+.hero p { color: #d5dee3; max-width: 420px; }
+.hero-art { min-height: 220px; }
+.hero .search-bar { color: var(--navy); box-shadow: 0 12px 30px rgba(14, 42, 59, 0.18); transform: translateY(36px); }
+.hero + .container { padding-top: 64px; }
+
+/* ---------- Wind strip & feature tiles ---------- */
+.wind-card h3 { margin-bottom: 4px; }
+.tile { display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--navy); transition: transform 0.2s, box-shadow 0.2s; }
+.tile:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(14, 42, 59, 0.12); }
+.tile .muted { font-size: 0.78rem; }
+.tile-open { color: var(--sunset); font-size: 0.78rem; font-weight: 600; }
+.tile-icon { font-size: 1.3rem; width: 44px; height: 44px; border-radius: 12px; background: #f4e2d6; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+/* ---------- Time slots (F1) ---------- */
+.slots { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.slot {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  text-align: left;
+  font: inherit;
+  color: var(--navy);
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+}
+.slot:hover { border-color: var(--navy); transform: translateY(-2px); }
+.slot strong { display: block; font-family: "Space Grotesk", Arial, sans-serif; font-size: 1.15rem; }
+.slot small { display: block; font-size: 0.8rem; margin-bottom: 4px; }
+.slot.selected { background: var(--navy); border-color: var(--navy); color: #fff; }
+.slot.selected .badge { background: #fff; color: var(--navy); }
+.slot:disabled { background: #efe9dd; border-style: dashed; color: #9a958c; cursor: not-allowed; transform: none; }
+
+/* ---------- Boat cards ---------- */
+.boat-card { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 12px; }
+.boat-card .boat-img { min-height: 104px; }
+.price { font-weight: 700; font-size: 1.15rem; margin: 0; }
+.stars { color: var(--sunset); letter-spacing: 1px; }
+
+/* ---------- Boat profile (F2) ---------- */
+.gallery-main { min-height: 300px; }
+.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+.thumbs .boat-img { min-height: 84px; cursor: pointer; outline: 3px solid transparent; transition: outline-color 0.2s; }
+.thumbs .boat-img:hover { outline-color: var(--border); }
+.thumbs .boat-img.active { outline-color: var(--sunset); }
+.captain { display: flex; gap: 20px; align-items: center; }
+.avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: #e8dcc8; color: var(--navy);
+  font-family: "Space Grotesk", Arial, sans-serif; font-size: 1.6rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.avatar.small { width: 40px; height: 40px; font-size: 0.85rem; }
+
+/* ---------- Price lines ---------- */
+.line-item { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.9rem; }
+.total-line {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-top: 2px solid var(--navy); margin-top: 8px; padding-top: 12px;
+  font-family: "Space Grotesk", Arial, sans-serif; font-weight: 700; font-size: 1.5rem;
+}
+
+/* ---------- Tables ---------- */
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+th { background: var(--beige); font-weight: 600; }
+tbody tr:hover td { background: #fcfaf5; }
+tbody tr:last-child td { border-bottom: none; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-card); background: #fff; }
+
+/* ---------- Package cards (F4) ---------- */
+.pkg-card { cursor: pointer; padding: 10px; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+.pkg-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(14, 42, 59, 0.12); }
+.pkg-card.selected { border: 2px solid var(--navy); }
+.pkg-card .boat-img { min-height: 100px; margin-bottom: 10px; }
+.pkg-card h3 { margin: 0 0 2px; }
+.check-row {
+  display: flex; align-items: center; gap: 12px;
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 14px; margin-bottom: 8px;
+  font-weight: 400; font-size: 0.9rem; cursor: pointer;
+}
+.check-row:hover { background: #fcfaf5; }
+.check-row input { width: 18px; height: 18px; min-height: 0; accent-color: var(--good); }
+.check-row span:last-child { margin-left: auto; font-weight: 600; }
+.sunset-box { background: var(--error-bg); border-radius: 10px; padding: 10px 12px; font-size: 0.82rem; margin: 12px 0; }
+
+/* ---------- Progress bar (F5 seats, F8 category bars) ---------- */
+.progress { height: 10px; background: var(--beige); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--navy); width: 0; border-radius: 999px; transition: width 0.4s; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.stats strong { display: block; font-size: 1.5rem; margin: 0; }
+#collected { color: var(--good); }
+#remaining { color: var(--sunset); }
+
+/* ---------- Tabs (F6) ---------- */
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.tab {
+  min-height: 40px;
+  border: 1.5px solid var(--border);
+  background: #fff; color: var(--navy);
+  border-radius: 999px; padding: 6px 16px;
+  font: inherit; font-weight: 600; font-size: 0.88rem; cursor: pointer;
+}
+.tab.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+.trip { display: grid; grid-template-columns: 130px 1fr; gap: 16px; margin-bottom: 14px; padding: 14px; }
+.trip .boat-img { min-height: 96px; }
+.trip h3 { margin: 0 0 2px; }
+.wind-warning { margin-top: 6px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+/* ---------- Captain calendar (F7) ---------- */
+.calendar th, .calendar td { text-align: center; padding: 8px 6px; min-width: 80px; }
+.calendar td:first-child { text-align: left; }
+.chip {
+  border: 1.5px solid var(--good);
+  color: var(--good);
+  border-radius: 8px;
+  padding: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+}
+.chip small { font-weight: 400; }
+.chip.booked { background: var(--navy); border-color: var(--navy); color: #fff; }
+.decline-box { margin-top: 8px; display: grid; gap: 6px; }
+
+/* ---------- Reviews (F8) ---------- */
+.big-rating { font-size: 3rem; font-weight: 700; line-height: 1; margin: 0 12px 0 0; }
+.bar-row { display: grid; grid-template-columns: 70px 1fr 32px; gap: 10px; align-items: center; margin: 6px 0; font-size: 0.85rem; }
+.star-row { display: flex; justify-content: space-between; align-items: center; margin: 4px 0; }
+.star-input button {
+  background: none; border: none; cursor: pointer;
+  font-size: 1.6rem; color: #d8cfbf; padding: 0 3px;
+  transition: transform 0.1s, color 0.1s;
+}
+.star-input button:hover { transform: scale(1.2); color: #e8a57f; }
+.star-input button.on { color: var(--sunset); }
+.review { display: flex; gap: 14px; margin-bottom: 12px; padding: 16px; }
+.review .body { flex: 1; }
+.review p { margin: 6px 0 0; font-size: 0.9rem; }
+
+/* ---------- Footer ---------- */
+.owner-bar {
+  background: var(--beige);
+  color: var(--muted);
+  font-size: 0.78rem;
+  padding: 14px max(20px, calc((100% - 1080px) / 2));
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Phone layout ---------- */
+@media (max-width: 860px) {
+  .nav-inner { gap: 12px; justify-content: space-between; }
+  .menu-btn { display: block; order: 3; }
+  .nav-links {
+    display: none;
+    position: absolute; top: 64px; left: 0; right: 0;
+    background: #fff; border-bottom: 1px solid var(--border);
+    flex-direction: column; padding: 8px 20px 16px;
+  }
+  .nav-links a { padding: 10px 4px; border-bottom: none; }
+  .nav-links a.active { color: var(--sunset); }
+  .nav-links.open { display: flex; }
+  .avatar-nav { margin-left: auto; }
+  .grid-2, .grid-3, .grid-4, .layout-main-side, .layout-side-main, .search-bar, .stats, .hero-top { grid-template-columns: 1fr; }
+  .slots { grid-template-columns: repeat(3, 1fr); }
+  .boat-card, .trip { grid-template-columns: 1fr; }
+  .boat-card .boat-img, .trip .boat-img { min-height: 140px; }
+  .hero h1 { font-size: 2rem; }
+  .hero-art { min-height: 160px; }
+  .gallery-main { min-height: 200px; }
+  .row { flex-wrap: wrap; }
+}
