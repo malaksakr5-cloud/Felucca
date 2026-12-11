@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- F6 My Trips — Owner: Hafsa Amr — 19006324 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Trips — Felucca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><img src="img/logo.svg" alt="">FELUCCA</a>
+      <button class="menu-btn" aria-label="Open menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="search.html">Rides</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="group.html">Group Ride</a></li>
+        <li><a href="my-trips.html" class="active">My Trips</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="captain.html">For Captains</a></li>
+      </ul>
+      <span class="avatar-nav" title="Your account">IS</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="breadcrumb">Home › My Trips</div>
+    <h1>My trips</h1>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="upcoming" id="tab-upcoming">Upcoming</button>
+      <button class="tab" data-tab="past" id="tab-past">Past</button>
+    </div>
+
+    <div class="layout-main-side">
+      <div id="trips"></div>
+
+      <aside>
+        <div class="card">
+          <h3>Cancellation rules</h3>
+          <p>More than 24 h before: <strong>full refund</strong><br>
+             Less than 24 h before: <strong>50% refund</strong><br>
+             Low wind or unsafe wind: <strong>free reschedule</strong></p>
+        </div>
+
+        <!-- Cancel panel (US6.2 AC2) -->
+        <div class="card hidden" id="cancel-panel" style="margin-top:16px">
+          <h3>Cancel trip?</h3>
+          <p id="cancel-when" class="muted"></p>
+          <p id="cancel-refund" class="price"></p>
+          <p id="cancel-note" class="muted"></p>
+          <button class="btn btn-primary btn-block" id="confirm-cancel">Confirm Cancellation</button>
+          <button class="btn btn-secondary btn-block" id="keep-trip" style="margin-top:8px">Keep Trip</button>
+        </div>
+
+        <!-- Reschedule panel (US6.2 AC3) -->
+        <div class="card hidden" id="resched-panel" style="margin-top:16px">
+          <h3>Reschedule</h3>
+          <p id="resched-trip" class="muted"></p>
+          <div class="field">
+            <label for="resched-date">New date</label>
+            <input type="date" id="resched-date">
+          </div>
+          <div class="field">
+            <label for="resched-time">New time</label>
+            <select id="resched-time"></select>
+          </div>
+          <div class="error" id="resched-error"></div>
+          <button class="btn btn-primary btn-block" id="confirm-resched">Save new time</button>
+          <button class="btn btn-secondary btn-block" id="close-resched" style="margin-top:8px">Close</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="owner-bar"><span>F6 My Trips · Owner: Hafsa Amr — 19006324</span><span>Felucca · BINF 301 · Team 11</span></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/my-trips.js"></script>
+</body>
+</html>
