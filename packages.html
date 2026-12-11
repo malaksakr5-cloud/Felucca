@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- F4 Sunset & Occasion Packages — Owner: Lujayne Baddour — 19005902 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Packages — Felucca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><img src="img/logo.svg" alt="">FELUCCA</a>
+      <button class="menu-btn" aria-label="Open menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="search.html">Rides</a></li>
+        <li><a href="packages.html" class="active">Packages</a></li>
+        <li><a href="group.html">Group Ride</a></li>
+        <li><a href="my-trips.html">My Trips</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="captain.html">For Captains</a></li>
+      </ul>
+      <span class="avatar-nav" title="Your account">IS</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="row" style="align-items:flex-end">
+      <div>
+        <div class="breadcrumb">Home › Packages</div>
+        <h1>Packages</h1>
+        <p class="muted">Ready-made rides for sunsets and big moments. Add extras in one place.</p>
+      </div>
+      <select id="city" style="width:auto" aria-label="City">
+        <option value="Cairo">City: Cairo</option>
+        <option value="Luxor">City: Luxor</option>
+        <option value="Aswan" selected>City: Aswan</option>
+        <option value="Alexandria">City: Alexandria</option>
+      </select>
+    </div>
+
+    <div class="grid-4" id="packages"></div>
+
+    <div class="layout-main-side section" id="customize">
+      <div class="card">
+        <h2 id="custom-title">Customize</h2>
+        <div class="field">
+          <label for="date">Date</label>
+          <input type="date" id="date">
+        </div>
+        <div class="field" id="time-field">
+          <label for="time">Start time</label>
+          <select id="time"></select>
+        </div>
+
+        <h3>Add-ons</h3>
+        <div id="addons"></div>
+
+        <div class="field">
+          <label for="cake-msg">Cake message (max 30 characters)</label>
+          <input type="text" id="cake-msg" placeholder="Will you marry me, Nour? ♥" disabled>
+          <div class="row"><span class="error" id="cake-error"></span><span class="muted" id="cake-count">0 / 30</span></div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h2>Total</h2>
+        <div id="lines"></div>
+        <div class="total-line"><span>Total</span><span id="total"></span></div>
+        <div id="sunset-info" class="sunset-box hidden"></div>
+        <button class="btn btn-primary btn-block" id="book-btn">Book Package</button>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="owner-bar"><span>F4 Sunset &amp; Occasion Packages · Owner: Lujayne Baddour — 19005902</span><span>Felucca · BINF 301 · Team 11</span></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/packages.js"></script>
+</body>
+</html>
