@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- F2 Boat & Captain Profiles — Owner: Ahmed Hany — 19004657 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boat Profile — Felucca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><img src="img/logo.svg" alt="">FELUCCA</a>
+      <button class="menu-btn" aria-label="Open menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="search.html" class="active">Rides</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="group.html">Group Ride</a></li>
+        <li><a href="my-trips.html">My Trips</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="captain.html">For Captains</a></li>
+      </ul>
+      <span class="avatar-nav" title="Your account">IS</span>
+    </div>
+  </nav>
+
+  <main class="container">
+    <a href="search.html" id="back-link" class="back-link">‹ Back to results</a>
+
+    <!-- Shown when the boat id in the address does not exist -->
+    <div id="not-found" class="empty hidden">
+      <h2>Boat not found</h2>
+      <p><a href="search.html">Go back to search</a></p>
+    </div>
+
+    <div id="profile" class="hidden">
+      <div class="grid-2 section" style="margin-top:12px">
+        <div>
+          <div class="boat-img gallery-main" id="main-photo"></div>
+          <div class="thumbs" id="thumbs">
+            <div class="boat-img active" data-style=""></div>
+            <div class="boat-img dawn" data-style="dawn"></div>
+            <div class="boat-img moon" data-style="moon"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="breadcrumb" id="crumb"></div>
+          <h1 id="boat-name"></h1>
+          <div id="badges"></div>
+          <p><span class="stars" id="stars"></span> <a id="reviews-link" href="#"></a></p>
+
+          <div class="card">
+            <h3>Safety &amp; boat</h3>
+            <div id="safety"></div>
+          </div>
+
+          <p class="price" id="price" style="margin-top:16px"></p>
+          <a class="btn btn-primary btn-block" id="book-btn" href="#">Book this Boat</a>
+          <div class="alert hidden" id="fully-booked">Fully booked — check back soon</div>
+        </div>
+      </div>
+
+      <section class="card section">
+        <h3>Your captain</h3>
+        <div class="captain">
+          <div class="avatar" id="captain-avatar"></div>
+          <div>
+            <h3 id="captain-name"></h3>
+            <div class="muted" id="captain-info"></div>
+            <p id="captain-bio"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="owner-bar"><span>F2 Boat &amp; Captain Profiles · Owner: Ahmed Hany — 19004657</span><span>Felucca · BINF 301 · Team 11</span></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/boat.js"></script>
+</body>
+</html>
