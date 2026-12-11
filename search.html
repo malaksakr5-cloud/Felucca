@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- F1 Ride Search & Wind-Based Slots — Owner: Malak Islam Sakr — 19005116 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find a Ride — Felucca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo"><img src="img/logo.svg" alt="">FELUCCA</a>
+      <button class="menu-btn" aria-label="Open menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="search.html" class="active">Rides</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="group.html">Group Ride</a></li>
+        <li><a href="my-trips.html">My Trips</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="captain.html">For Captains</a></li>
+      </ul>
+      <span class="avatar-nav" title="Your account">IS</span>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <form id="search-form" class="card search-bar" novalidate>
+      <div>
+        <label for="city">City</label>
+        <select id="city">
+          <option>Cairo</option>
+          <option>Luxor</option>
+          <option>Aswan</option>
+        </select>
+      </div>
+      <div>
+        <label for="date">Date</label>
+        <input type="date" id="date">
+      </div>
+      <div>
+        <label for="guests">Guests</label>
+        <input type="number" id="guests" value="4">
+      </div>
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+    <p class="error" id="search-error"></p>
+    <div class="breadcrumb" id="crumb">Rides</div>
+
+    <div id="results" class="hidden">
+      <section class="section">
+        <h2 id="slots-title">Time slots</h2>
+        <div class="slots" id="slots"></div>
+        <p class="muted small">Unsafe slots (over 35 km/h) cannot be booked. ★ Best time to sail. Wind forecast from Open-Meteo · Good 10–25 km/h.</p>
+      </section>
+
+      <section class="section">
+        <div class="row">
+          <h2 id="boats-title">Available boats</h2>
+          <select id="sort" style="width:auto">
+            <option value="rating">Sort: Top rated</option>
+            <option value="price">Sort: Lowest price</option>
+          </select>
+        </div>
+        <div class="grid-2" id="boats"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="owner-bar"><span>F1 Ride Search &amp; Wind-Based Slots · Owner: Malak Islam Sakr — 19005116</span><span>Felucca · BINF 301 · Team 11</span></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>
